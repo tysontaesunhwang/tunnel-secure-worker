@@ -84,10 +84,10 @@ Debug purpose to print all request headers.
     const match = pathname.match(/^\/secure\/([A-Za-z]{2})\/?$/);
     if (match) {
       const code = match[1].toLowerCase();
-      const objectKey = `${code}.png`;
+      let objectKey = `${code}.png`;
 
       // R2 flags bucket에서 이미지 찾기
-      const file = await env.flags.get(objectKey);
+      let file = await env.flags.get(objectKey);
 
       if (!file) {
         objectKey = "zz.png";
