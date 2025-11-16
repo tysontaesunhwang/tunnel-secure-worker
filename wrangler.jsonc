@@ -1,0 +1,30 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tunnel-secure-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-16",
+  "observability": {
+  "enabled": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "flags",
+      "bucket_name": "flags"
+    }
+  ],
+
+  "routes": [
+    {
+      "pattern": "tunnel.sevenl.org/secure",
+      "zone_name": "sevenl.org"
+    },
+    {
+      "pattern": "tunnel.sevenl.org/secure/*",
+      "zone_name": "sevenl.org"
+    }
+  ]
+}
